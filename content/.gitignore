@@ -1,0 +1,9 @@
+/.quarto/
+
+**/*.quarto_ipynb
+
+/renv/
+
+.Rprofile
+
+/img/

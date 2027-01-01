@@ -1,0 +1,347 @@
+---
+title: "My Quarto Presentation Template"
+subtitle: "Modern slides with code, diagrams, and math"
+author: 
+  - name: Colton Baumler
+    orcid: 0000-0002-5926-7792
+    email: ccbaumler@ucdavis.edu
+    affiliations: University of California, Davis
+date: last-modified
+date-format: "dddd, [the] D[<sup style='font-size:65%;font-style:italic;'>th</sup>] [of] MMMM, YYYY"
+format:
+  revealjs:
+    theme: [custom-light.scss]
+    css: [timer.css, scientific-knowledge.css]
+    logo: "fig/logo.svg"
+    footer: "Data Intensive Biology Lab"
+    chalkboard: 
+      buttons: false
+    transition: fade
+    transition-speed: fast
+    slide-number: c/t
+    preview-links: false
+    code-fold: false
+    incremental: true
+    auto-animate-easing: ease-in-out
+    auto-animate-unmatched: true
+    auto-animate-duration: 0.8
+    menu:
+      side: left
+      width: half
+    highlight-style: github-light
+    title-slide-attributes:
+      data-background-gradient: "radial-gradient(at 87% 87%, #eb4775 0px, transparent 50%),
+                                radial-gradient(at 6%  99%, #eb6b47 0px, transparent 50%),
+                                radial-gradient(at 76% 4%,  #ebbd47 0px, transparent 50%),
+                                radial-gradient(at 35% 44%, #47ebbd 0px, transparent 50%),
+                                radial-gradient(at 86% 45%, #4775eb 0px, transparent 50%)" 
+from: markdown+emoji
+resources:
+  - fig/
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("scripts/watercolor_landscapes.r")
+source("scripts/watercolor_bacteria.r")
+
+# Set overwrite = TRUE temporarily whenever you tweak a seed or palette
+make_watercolor_landscape_deck_bgs(list(
+  "bg-intro"   = list(seed = 12, palette = "misty_blue", lake = TRUE),
+  "bg-methods" = list(seed = 27, palette = "forest",     trees = TRUE, birds = FALSE),
+  "bg-results" = list(seed = 42, palette = "sunset",     lake = TRUE,  birds = TRUE),
+  "bg-closing" = list(seed = 88, palette = "dusk",       trees = FALSE, lake = TRUE)
+), overwrite = FALSE)
+# Set overwrite = TRUE temporarily whenever you tweak a seed or palette
+make_watercolor_bacteria_deck_bgs(list(
+  "bac-intro"   = list(seed = 12, palette = "agar_teal", n_cells = 45, morph = "all", dense_side = "right"),
+  "bac-methods" = list(seed = 27, palette = "darkfield", n_cells = 45, morph = "all", dense_side = "left"),
+  "bac-results" = list(seed = 42, palette = "gram_stain", n_cells = 45, morph = "all", dense_side = "right"),
+  "bac-closing" = list(seed = 88, palette = "petri_moss", n_cells = 45, morph = "all", dense_side = "left")
+), overwrite = FALSE)
+```
+
+## Features
+
+:::{.notes}
+
+execute:
+  echo: false
+  warning: false
+  message: false
+
+https://jamesgoldie.dev/writing/stack-gradients-in-r/
+https://www.whocanuse.com
+
+:::
+
+This template includes everything you need for technical presentations:
+
+- Modern styling with Inter font
+- Syntax-highlighted code blocks
+- Mermaid diagrams
+- LaTeX math equations
+- Responsive tables
+- Callout boxes
+- Speaker notes
+
+::: {.notes}
+Press **S** to open speaker view with notes and timer.
+:::
+
+## Code Blocks
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load and process data
+df = pd.read_csv("data.csv")
+summary = df.groupby("category").agg({
+    "value": ["mean", "std", "count"]
+})
+
+# Visualize results
+summary.plot(kind="bar", figsize=(10, 6))
+plt.title("Category Summary")
+plt.tight_layout()
+plt.savefig("output.png")
+```
+
+## Data Pipeline
+
+```{mermaid}
+%%| fig-width: 9
+flowchart LR
+    A[Source Data] --> B[Extract]
+    B --> C[Transform]
+    C --> D[Load]
+    D --> E[(Data Warehouse)]
+    E --> F[Analytics]
+    E --> G[Dashboards]
+```
+
+## Sequence Diagram
+
+```{mermaid}
+sequenceDiagram
+    participant U as User
+    participant A as API
+    participant D as Database
+
+    U->>A: Request data
+    A->>D: Query
+    D-->>A: Results
+    A-->>U: JSON response
+```
+
+## Mathematics
+
+Inline equations work naturally: $E = mc^2$
+
+Display equations for complex formulas:
+
+$$
+\mathcal{L} = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} + \bar{\psi}(i\gamma^\mu D_\mu - m)\psi
+$$
+
+$$
+P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)}
+$$
+
+## Two Columns
+
+### Multi-column
+
+:::: {.columns}
+
+::: {.column width="50%"}
+#### Benefits
+
+- Side-by-side comparisons
+- Text alongside visuals
+- Efficient use of space
+- Clear organization
+:::
+
+::: {.column width="50%"}
+#### Metrics
+
+| Metric | Value |
+|--------|------:|
+| Users | 12,450 |
+| Sessions | 45,230 |
+| Conversion | 3.2% |
+| Revenue | $84K |
+:::
+
+::::
+
+## Callouts
+
+::: {.callout-note}
+Callouts help important information stand out from the rest of your content.
+:::
+
+::: {.callout-tip}
+### Keyboard Shortcuts
+Press **F** for fullscreen, **O** for overview, **S** for speaker notes.
+:::
+
+::: {.callout-warning}
+Always test your presentation in the browser you'll use for presenting.
+:::
+
+## Step-by-Step Reveal
+
+Content can appear incrementally:
+
+::: {.incremental}
+- First, introduce your concept
+- Then, add supporting details
+- Finally, summarize key points
+:::
+
+This keeps your audience focused on one idea at a time.
+
+## Comparison Table
+
+| Feature | Basic | Pro | Enterprise |
+|---------|:-----:|:---:|:----------:|
+| Projects | 3 | 25 | Unlimited |
+| Storage | 1 GB | 50 GB | 500 GB |
+| API Access | - | Limited | Full |
+| Support | Community | Email | Dedicated |
+| SSO | - | - | Yes |
+
+## Images
+
+![Sample visualization from Unsplash](https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=400&fit=crop){fig-align="center"}
+
+## Quotes
+
+> The best way to predict the future is to invent it.
+>
+> --- Alan Kay
+
+Use blockquotes for citations, testimonials, or emphasis.
+
+## Break!
+
+Active lessons can be created to encourage engagement and easy working memory load.
+
+```{r}
+#| echo: false
+countdown::countdown(minutes = 5, seconds = 0, warn_when = 120, 
+                     right = "0%", top = "10%",
+                     blink_colon = TRUE, id = "special_timer")
+```
+
+## A foundation is key to pushing boundaries
+
+### Background
+
+::: {.notes}
+
+The inherently unstructured nature of graduate school is a big hurdle to pushing the boundary of what is know - there is no guide
+
+:::
+
+::: {.columns}
+
+Graduate school
+
+:::: {.column width="75%"}
+
+-   Understand what is known across a domain
+-   Identify and explain something that is unknown (Preferably, coherently)
+-   Ultimately, unstructured with many possible options
+
+::::
+
+:::: {.column width='25%'}
+
+::::
+
+:::
+
+::: {.absolute right="100" top="10%"}
+
+<div class="simple-sci-know">
+  <input type="checkbox" id="circle-toggle">
+  <label for="circle-toggle" class="circle">All Scientific Knowledge</label>
+  <div class="red-circle"></div>
+</div>
+
+:::
+
+::: {.absolute left="0" bottom="0"}
+
+<div class="wavy-sci-know">
+  <input type="checkbox" id="toggle-circle" />
+  <label for="toggle-circle" class="wavy-circle">All Scientific Knowledge</label>
+  <div class="red-circle"></div>
+</div>
+
+:::
+
+# A Dynamic Plot Slide
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 6
+watercolor_landscape(seed = 42)
+```
+
+# Introduction {.split-right background-image="img/bg-intro.png" background-color="#F7F3EB"}
+
+- Each slide gets its own reproducible landscape.
+- Existing PNGs are skipped on re-render so `quarto preview` stays fast.
+
+# Methods {.split-left background-image="img/bg-methods.png" background-color="#F4F3EC"}
+
+- Flip to `.split-left` to alternate visual rhythm across slides.
+
+# Results {.split-right background-image="img/bg-results.png" background-color="#FAF0E6"}
+
+- Warm sunset wash paired with `#FAF0E6` paper background.
+
+# Closing {.split-left background-image="img/bg-closing.png" background-color="#F6F2F4"}
+
+- Dusk wash paired with `#F6F2F4` paper background.
+
+# Introduction {.split-right background-image="img/bac-intro.png" background-color="#D5E5E3"}
+
+- Each slide gets its own reproducible landscape.
+- Existing PNGs are skipped on re-render so `quarto preview` stays fast.
+
+# Methods {.split-left background-image="img/bac-methods.png" background-color="#d3d3d3"}
+
+- Flip to `.split-left` to alternate visual rhythm across slides.
+
+# Results {.split-right background-image="img/bac-results.png" background-color="#EEDFE9"}
+
+- Warm sunset wash paired with `#FAF0E6` paper background.
+
+# Closing {.split-left background-image="img/bac-closing.png" background-color="#DDE6D5"}
+
+- Dusk wash paired with `#F6F2F4` paper background.
+
+
+## Get Started
+
+### Quick Setup
+
+1. Click **Use this template** on GitHub
+2. Clone your repository locally
+3. Edit `content/index.qmd`
+4. Run `make devel` to preview
+5. Run `make deploy` to publish
+
+### Resources
+
+- [Quarto RevealJS Docs](https://quarto.org/docs/presentations/revealjs/)
+- [Mermaid Diagram Syntax](https://mermaid.js.org/)
+- [LaTeX Math Reference](https://katex.org/docs/supported.html)
